@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CAIRN demo (project rules)
+- The app is the static CAIRN site in `public/cairn/` (single `index.html`, vanilla JS, hash routes). It mirrors the `site/` folder of the user's cairn-demo repo and must stay a drop-in replacement for it: same file names and layout, no build step, no React. Why: the folder is handed back to that repo.
+- `src/routes/index.tsx` only redirects `/` to `/cairn/index.html`. Do not rebuild sections as React routes.
+- New UI on the Overview must read figures from the site's existing data and helpers (FACTS, OPS, PLAN, FC, savingsCalc); never hard-code or recompute a figure differently. Why: every number must agree across sections.
+- The offline worker (`sw.js`) must not register on Lovable preview hosts or inside iframes.
+- The repo's own tests (`tests/`, `tools/`) are not in this project; run them from a scratch checkout of cairn-demo with the refreshed `site/index.html` copied in.

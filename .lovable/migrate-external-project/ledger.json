@@ -1,0 +1,44 @@
+[
+ {
+  "capability": "code: static CAIRN site (site/)",
+  "source": "github.com/aayanpirzadabusiness-max/cairn-demo",
+  "outcome": "copied to public/cairn, same layout",
+  "status": "verified",
+  "next_action": null
+ },
+ {
+  "capability": "schema / records / auth",
+  "source": "none (sample data inline in index.html)",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": null
+ },
+ {
+  "capability": "offline worker (sw.js)",
+  "source": "site/sw.js",
+  "outcome": "kept; not registered on Lovable preview hosts",
+  "status": "kept, unverified on a published host",
+  "next_action": "check after first publish"
+ },
+ {
+  "capability": "map library from unpkg",
+  "source": "site/index.html",
+  "outcome": "unchanged",
+  "status": "verified",
+  "next_action": null
+ },
+ {
+  "capability": "repo tests and tools",
+  "source": "tests/, tools/",
+  "outcome": "run from a scratch checkout against the refreshed site; not copied into the app",
+  "status": "data tests pass; browser tests could not start here (browser version unavailable in sandbox)",
+  "next_action": "run npm test in the cairn-demo repo after the swap"
+ },
+ {
+  "capability": "cutover",
+  "source": "cairn-demo repo",
+  "outcome": "site folder handed back as download after user approval",
+  "status": "pending",
+  "next_action": "wait for approval"
+ }
+]

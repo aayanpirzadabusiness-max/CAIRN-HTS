@@ -32,6 +32,8 @@ Bring the existing CAIRN site into this project unchanged, then refresh the Over
 
 9. **Check.** Daylight and night displays, desktop and phone, existing checks and accessibility checks all passing, no errors in any of the nine sections.
 
+10. **Your review, then hand back to GitHub.** You look at the refreshed site in the preview and say what to tighten. Once you're happy, the finished `site` folder is packaged as a download that replaces the `site` folder in `cairn-demo` as a straight swap. Nothing is sent to GitHub before you approve it.
+
 ## Not in this pass
 
 - Redesigning the other eight sections
@@ -45,7 +47,7 @@ Bring the existing CAIRN site into this project unchanged, then refresh the Over
 - The offline worker (`sw.js`) is kept for the published site; first step includes checking it does not interfere with the preview, and limiting it to the published site if it does.
 - The map library keeps loading as it does now.
 - The repository's `tests/` and `tools/` come over in their own folder so the existing checks still run.
-- Work is saved to this project, not back to the `cairn-demo` repository.
+- Work is saved to this project. It cannot be pushed into the existing `cairn-demo` repository from here, so the refreshed `site` folder is kept self-contained (same file names and layout as the original) and handed over as a download for you to upload there.
 
 ## Optional ideas
 

@@ -1,55 +1,49 @@
-# CAIRN: bring the site in and refresh the Overview
+# Savings Forecast: from spreadsheet to working tool
 
 ## Approach
 
-Bring the existing CAIRN site into this project unchanged, then refresh the Overview page and the frame around it (sidebar and top bar). The other eight sections keep their current look and behaviour. All figures stay sample data and stay labelled as such.
+Rebuild how the Savings Forecast looks and handles so it matches the Overview and Live Operations: you see the fleet as vehicles, you adjust it with controls you can grab, and you can start from a real sample fleet. The sums underneath are not touched, so every figure the page shows today for the same inputs is the figure it shows afterwards. Overview and Live Operations are left as they are.
 
 ## Steps
 
-1. **Bring the site over as it is.** Copy the site, its map data and its checks into this project. Before any visual change, confirm all nine sections open on desktop and phone and that the existing checks pass.
+1. **A fleet you can see.** Replace the "Fleet profile" table of number boxes with one card per vehicle type (HGVs, trailers, vans and pick-ups, tractors, telehandlers). Each card carries a top-down drawing of that vehicle with its axles and tyres, drawn from the same vehicle layouts the site already uses elsewhere, plus its tyre size, how often it is inspected and how many tyres it gets through a year. Types with none in the fleet sit dimmed, not hidden.
 
-2. **Hero.** Keep the Highland map, headline and both buttons. Replace the small "Caught at inspection" card with a status panel over the map showing fleet health (act now / to plan / all clear), runs out today and fitters out, with the caught-at-inspection vehicle as its last row. Set the four stats larger, in aligned figures. Only figures already in the site's sample data are used; anything that isn't there is left out, not invented.
+2. **Controls you can grab.** Each card gets plus and minus buttons for how many vehicles, and a slider for miles (or engine hours) a year. "Tyre failures on the road" and "Caught by planned inspections" become two sliders with their value shown large. The number can still be typed for exact entry. Limits and step sizes stay the same as today.
 
-3. **The four steps as one connected flow.** Join Assess, Monitor, Prove and Decide with a visible line, and give each a small preview cut down from the real section it links to:
-   - Assess: a result row from Fleet Assessment
-   - Monitor: the "cost of doing nothing" figure from Fleet Portal
-   - Prove: the compliance report thumbnail from Fleet Portal
-   - Decide: the yearly saving from Savings Forecast
+3. **Start from a real fleet.** A row at the top, "Start from", lists the sample prospects from Fleet Assessment by name with their vehicle count. Picking one fills the fleet in the same way the "Price the three plans" button in Fleet Assessment already does, and shows the fleet's name and where its figures came from. "Sample fleet" stays the default, so the page opens on the same figures as now.
 
-4. **Module cards as small working panels.**
-   - Live Operations: runs out today and miles saved
-   - Inspections: fitters and their status
-   - Callout Dispatch: the latest verdict ("Go now" / "First thing tomorrow")
-   - Performance & Analytics: a planned-against-callout trend line
+4. **The answer leads the page.** The yearly saving becomes one large headline figure with the three plans beside it as side-by-side cards (pay as you go, managed contract, full outsourcing), the lowest marked clearly, each with its total, per vehicle a month and a bar on a shared scale. The detailed comparison table stays underneath for anyone who wants every row.
 
-5. **Hierarchy.** Give the three groups clearly different weight: steps lead, module panels support, "Next step" becomes one clear primary action. Tighten headings to the existing type scale.
+5. **Figures that respond.** When a control moves, the headline, plan cards, bars and the two "What moves the answer" charts update together with a short, smooth change, and the marker on each chart follows the slider. Dragging the marker on a chart moves the matching slider. No movement for people whose device asks for reduced motion.
 
-6. **Depth and motion.** Two shadow levels (panels, raised panels) and one entrance sequence on first load. No movement for people whose device asks for reduced motion.
+6. **Where the money goes, per vehicle.** Tie the cost breakdown back to the fleet: pointing at a vehicle card highlights its row in "Where it comes from", and the cost of one roadside failure against a planned tyre is shown on the card it belongs to.
 
-7. **Frame.** Refine sidebar spacing, the active marker and group labels; make the status chips in the top bar crisper. Keep the existing search (Ctrl K) and night display; polish, not rebuild.
+7. **Keep what works.** Save scenario, saved scenarios, Generate client proposal, the "why" explanations behind each figure, HTS figures behind the plans, and the "Sample data" label all stay and keep working.
 
-8. **Phone pass.** Check the refreshed Overview at phone width: map visibility behind the text, the stats, the fleet mix line against the bottom bar, and the new panels stacking cleanly.
+8. **Phone pass.** Vehicle cards stack one per row, sliders are thumb-sized, plan cards scroll sideways, nothing sits behind the bottom bar.
 
-9. **Check.** Daylight and night displays, desktop and phone, existing checks and accessibility checks all passing, no errors in any of the nine sections.
+9. **Check.** For the default fleet and for each sample prospect, compare every figure on the page before and after the change and confirm they are identical. Check daylight and night displays, desktop and phone, keyboard use of every control, and that the proposal still shows the same totals.
 
-10. **Your review, then hand back to GitHub.** You look at the refreshed site in the preview and say what to tighten. Once you're happy, the finished `site` folder is packaged as a download that replaces the `site` folder in `cairn-demo` as a straight swap. Nothing is sent to GitHub before you approve it.
+10. **Your review.** You look at it in the preview and say what to tighten. Nothing goes to GitHub until you approve; the handover of the `site` folder stays as agreed.
 
 ## Not in this pass
 
-- Redesigning the other eight sections
-- Connecting anything to live data
-- Rebuilding the site as a new app
+- Changes to the Overview, Live Operations or the other sections
+- Any change to prices, rates, rules or how savings are worked out
+- New figures that the sample data does not already produce
 
 ## Technical details
 
-- The site is a single `site/index.html` (about 1.1 MB: tokens, styles, data, and app script inline) plus `site/data` (about 66 MB of map packs in 188 files), `site/img/relief.webp`, `manifest.json` and `sw.js`. It is copied into the project's static files in its own folder, and the home route forwards to it. Size is well within publishing limits.
-- Changes are confined to the Overview view's markup and render code, its styles, and the shared tokens for shadow and type. The other sections' render code is not touched. New previews call the same data and helper functions the full sections use, so figures cannot disagree.
-- The offline worker (`sw.js`) is kept for the published site; first step includes checking it does not interfere with the preview, and limiting it to the published site if it does.
-- The map library keeps loading as it does now.
-- The repository's `tests/` and `tools/` come over in their own folder so the existing checks still run.
-- Work is saved to this project. It cannot be pushed into the existing `cairn-demo` repository from here, so the refreshed `site` folder is kept self-contained (same file names and layout as the original) and handed over as a download for you to upload there.
+- All work is in `public/cairn/index.html`: the `VIEWS.savings` markup, its `render()` and event handlers, and the `.sv-*` styles. `savingsCalc`, `tyreYear`, `intervalFor`, `ASSUME`, `SAV_DEFAULT` and `proposal()` are not edited.
+- Vehicle drawings are generated from `D.layouts[SAV_TYPE[k]]` (axle list, twin-wheel flag, tyre size), the same source `tyreYear` reads, so the drawing and the tyre count cannot disagree. Drawn as inline SVG in the style of the existing `axleDiagram`.
+- Steppers and sliders write to the same `SAV.mix`, `SAV.use`, `SAV.rate`, `SAV.prevent` fields with today's min, max and step, then call the existing `render()`. Sliders are native range inputs with labels, so keyboard and screen reader use is kept.
+- "Start from" reuses the mix-and-average logic in the Fleet Assessment `#ckPlans` handler, moved into one shared helper so both paths give the same result. First step of the build is confirming the vehicle fields (`type`, `annualUse`) on `D.prospects`; client fleets are added to the list only if their records carry yearly use.
+- The per-figure "why" popovers (`why()`, `whyBtn()`) keep their ids.
+- Number changes use a short tween on display only; the stored and announced values are the exact ones. Disabled under `REDUCED`.
+- Before/after check: a script loads the original and the new page, sets the same inputs, and compares the text of every figure.
+- File layout stays unchanged so the folder remains a straight swap for `site/` in cairn-demo.
 
 ## Optional ideas
 
-- Open on the night display by default for pitches (it already reads closest to an "ops room").
-- Apply the same shadow and type refinements to the other sections in a later pass.
+- Apply the same vehicle cards to the client proposal's fleet summary.
+- A "compare two saved scenarios" side-by-side view.
